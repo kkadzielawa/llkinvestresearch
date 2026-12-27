@@ -16,6 +16,13 @@ echo "Validating deployment directory..."
 test -f .env
 test -f "$COMPOSE_FILE"
 
+for setting in SITE_DOMAIN WWW_DOMAIN CADDY_EMAIL; do
+  if ! grep -Eq "^[[:space:]]*${setting}[[:space:]]*=[[:space:]]*[^[:space:]#]+" .env; then
+    echo "Required non-empty setting '$setting' is missing from .env."
+    exit 1
+  fi
+done
+
 if ! git diff --quiet || ! git diff --cached --quiet; then
   echo "Refusing to deploy: working tree has uncommitted changes."
   exit 1
