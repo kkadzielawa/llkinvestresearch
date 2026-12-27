@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <section class="page-shell">
+    <div class="content-wide">
+      {% include 'partials/breadcrumbs.html' %}
+      <div class="about-layout">
+        <div class="about-copy">
+          <p class="eyebrow">About</p>
+          <h1>LLK Investment Research</h1>
+          <p class="about-lede">
+            An independent research desk for market commentary, company and sector analysis, and financial education.
+          </p>
+          <p>
+            The research library is organized across equities, commodities, macroeconomics, fixed income, digital assets, and market commentary.
+            MacroView and MicroView are editorial series within that wider library.
+          </p>
+          <p>
+            The site is maintained by Konrad Kadzielawa. For research questions or collaboration inquiries, use the contact page.
+          </p>
+          <a class="btn btn-primary" href="{% url 'contact' %}">Contact LLK</a>
+        </div>
+        <aside class="about-panel">
+          <p class="section-label">Explore</p>
+          <a href="{% url 'research' %}">Research library</a>
+          <a href="{% url 'learn' %}">Financial education</a>
+          <a href="{% url 'quantitative_research' %}">Quantitative research</a>
+          <a href="{% url 'dashboards' %}">Market dashboards</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+{% endblock content %}

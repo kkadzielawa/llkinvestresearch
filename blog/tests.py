@@ -2,7 +2,7 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
-from .models import MicroViewEntry, OptionsStudyEntry, Post
+from .models import MicroViewEntry, OptionsStudyEntry, Post, ResearchCategory
 
 
 @override_settings(SECURE_SSL_REDIRECT=False)
@@ -127,3 +127,57 @@ class OptionsStudyVisibilityTests(TestCase):
     def test_published_entry_detail_returns_200(self):
         response = self.client.get(self.published_entry.get_absolute_url())
         self.assertEqual(response.status_code, 200)
+
+
+@override_settings(SECURE_SSL_REDIRECT=False)
+class ResearchCategoryTests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username="researcher",
+            email="researcher@example.com",
+            password="password123",
+        )
+
+    def test_existing_macroview_posts_default_to_market_commentary(self):
+        post = Post.objects.create(
+            title="MacroView Category Note",
+            slug="macroview-category-note",
+            author=self.user,
+            content="<p>Market commentary</p>",
+            status=Post.PostStatus.PUBLISHED,
+        )
+
+        self.assertEqual(post.category, ResearchCategory.MARKET_COMMENTARY)
+        self.assertContains(
+            self.client.get(reverse("research_category", args=["market-commentary"])),
+            post.title,
+        )
+        self.assertContains(self.client.get(reverse("blog")), post.title)
+
+    def test_microview_entries_default_to_equities_and_keep_legacy_urls(self):
+        entry = MicroViewEntry.objects.create(
+            title="MicroView Category Note",
+            slug="microview-category-note",
+            author=self.user,
+            content="<p>Company note</p>",
+            status=MicroViewEntry.PostStatus.PUBLISHED,
+        )
+
+        self.assertEqual(entry.category, ResearchCategory.EQUITIES)
+        self.assertContains(
+            self.client.get(reverse("research_category", args=["equities"])),
+            entry.title,
+        )
+        self.assertEqual(self.client.get(entry.get_absolute_url()).status_code, 200)
+
+    def test_empty_category_has_a_meaningful_empty_state(self):
+        response = self.client.get(reverse("research_category", args=["fixed-income"]))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "No published fixed income research is available yet.")
+
+    def test_unknown_category_returns_404(self):
+        self.assertEqual(
+            self.client.get(reverse("research_category", args=["unlisted-topic"])).status_code,
+            404,
+        )

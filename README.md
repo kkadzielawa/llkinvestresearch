@@ -54,6 +54,28 @@ docker compose exec web python manage.py test
 
 Rich text blog content is treated as trusted admin-authored content and is rendered as HTML on article pages.
 
+## Site structure
+
+The primary navigation points to Research, Learn, Quantitative Research, Dashboards,
+and About. Research is organized into Equities, Commodities, Macroeconomics, Fixed
+Income, Digital Assets, and Market Commentary. MacroView and MicroView remain
+editorial series within Research.
+
+Research posts and MicroView entries have a category field in Django Admin. Existing
+MacroView posts default to Market Commentary, and existing MicroView entries default
+to Equities when the category migration is applied. Categories without published
+entries show an empty state until material is published.
+
+Legacy publishing URLs remain available for MacroView (`/blog/`), MicroView (`/microview/`), and their article URLs. The former Options Study index, swing trading index, and Market Analyzer page redirect permanently to their new destinations:
+
+| Legacy URL | Destination |
+| --- | --- |
+| `/options-study/` | `/learn/options-study/` |
+| `/swing_trading/` | `/learn/options-study/` |
+| `/market-analyzer/` | `/dashboards/` |
+
+Options Study article URLs at `/options-study/<slug>/` remain in place so existing published links continue to work. The `/contact/` form also remains available from the About page and footer.
+
 ## Production
 
 Use `docker-compose.prod.yml` on the production host with a populated `.env`:
