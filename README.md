@@ -90,6 +90,9 @@ For production, set at least:
 DEBUG=False
 ALLOWED_HOSTS=your-domain.com,www.your-domain.com
 CSRF_TRUSTED_ORIGINS=https://your-domain.com,https://www.your-domain.com
+SITE_DOMAIN=your-domain.com
+WWW_DOMAIN=www.your-domain.com
+CADDY_EMAIL=admin@your-domain.com
 DATABASE_URL=postgres://llkinvestresearch:replace-db-password@db:5432/llkinvestresearch
 SESSION_COOKIE_SECURE=True
 CSRF_COOKIE_SECURE=True
@@ -101,6 +104,10 @@ POSTGRES_DB=llkinvestresearch
 POSTGRES_USER=llkinvestresearch
 POSTGRES_PASSWORD=replace-db-password
 ```
+
+`SITE_DOMAIN`, `WWW_DOMAIN`, and `CADDY_EMAIL` are required by the Caddy
+configuration. Set them in the production host's `.env`; a blank `CADDY_EMAIL`
+prevents Caddy from starting.
 
 Contact form email delivery also requires SMTP settings. For Brevo, use your
 Brevo SMTP login and SMTP key:
