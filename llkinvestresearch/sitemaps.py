@@ -2,6 +2,7 @@ from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
 from blog.models import MicroViewEntry, OptionsStudyEntry, Post
+from blog.views import RESEARCH_CATEGORIES
 
 
 class StaticPageSitemap(Sitemap):
@@ -12,19 +13,16 @@ class StaticPageSitemap(Sitemap):
     def items(self):
         return [
             "home",
-            "market_analyzer",
+            "research",
+            "learn",
+            "quantitative_research",
+            "dashboards",
+            "about",
             "contact",
         ]
 
     def location(self, item):
         return reverse(item)
-
-
-class HomeSitemap(StaticPageSitemap):
-    priority = 1.0
-
-    def items(self):
-        return ["home"]
 
 
 class ArchiveSitemap(StaticPageSitemap):
@@ -34,18 +32,16 @@ class ArchiveSitemap(StaticPageSitemap):
         return ["blog", "microview_blog", "options_study"]
 
 
-class ContactSitemap(StaticPageSitemap):
-    priority = 0.5
+class ResearchCategorySitemap(Sitemap):
+    protocol = "https"
+    changefreq = "monthly"
+    priority = 0.7
 
     def items(self):
-        return ["contact"]
+        return RESEARCH_CATEGORIES
 
-
-class MarketAnalyzerSitemap(StaticPageSitemap):
-    priority = 0.4
-
-    def items(self):
-        return ["market_analyzer"]
+    def location(self, item):
+        return reverse("research_category", args=[item["slug"]])
 
 
 class PublishedEntrySitemap(Sitemap):

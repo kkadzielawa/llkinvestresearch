@@ -33,12 +33,46 @@ class ResearchEntryBase(models.Model):
         return self.title
 
 
-class Post(ResearchEntryBase):
+class ResearchCategory(models.TextChoices):
+    EQUITIES = "equities", "Equities"
+    COMMODITIES = "commodities", "Commodities"
+    MACROECONOMICS = "macroeconomics", "Macroeconomics"
+    FIXED_INCOME = "fixed-income", "Fixed Income"
+    DIGITAL_ASSETS = "digital-assets", "Digital Assets"
+    MARKET_COMMENTARY = "market-commentary", "Market Commentary"
+
+
+POST_RESEARCH_CATEGORY_CHOICES = tuple(
+    choice
+    for choice in ResearchCategory.choices
+    if choice[0] != ResearchCategory.EQUITIES
+)
+
+
+class CategorizedResearchEntryBase(ResearchEntryBase):
+    category = models.CharField(
+        max_length=32,
+        choices=POST_RESEARCH_CATEGORY_CHOICES,
+        default=ResearchCategory.MARKET_COMMENTARY,
+    )
+
+    class Meta:
+        abstract = True
+        ordering = ["-created_on"]
+
+
+class Post(CategorizedResearchEntryBase):
     def get_absolute_url(self):
         return reverse("post_detail", args=[self.slug])
 
 
-class MicroViewEntry(ResearchEntryBase):
+class MicroViewEntry(CategorizedResearchEntryBase):
+    category = models.CharField(
+        max_length=32,
+        choices=[(ResearchCategory.EQUITIES, ResearchCategory.EQUITIES.label)],
+        default=ResearchCategory.EQUITIES,
+    )
+
     def get_absolute_url(self):
         return reverse("microview_detail", args=[self.slug])
 

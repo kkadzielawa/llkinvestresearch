@@ -10,6 +10,11 @@ class ResearchEntryAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("title",)}
 
 
-admin.site.register(Post, ResearchEntryAdmin)
-admin.site.register(MicroViewEntry, ResearchEntryAdmin)
+class CategorizedResearchEntryAdmin(ResearchEntryAdmin):
+    list_display = ("title", "category", "slug", "status", "created_on")
+    list_filter = ("status", "category")
+
+
+admin.site.register(Post, CategorizedResearchEntryAdmin)
+admin.site.register(MicroViewEntry, CategorizedResearchEntryAdmin)
 admin.site.register(OptionsStudyEntry, ResearchEntryAdmin)
