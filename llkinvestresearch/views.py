@@ -9,6 +9,8 @@ from django.urls import reverse_lazy
 from django.views.generic import FormView, TemplateView
 from django.urls import reverse
 
+from blog.views import RESEARCH_CATEGORIES
+
 from .forms import ContactForm
 
 
@@ -18,8 +20,7 @@ logger = logging.getLogger(__name__)
 class SEOContextMixin:
     page_title = "LLK Investment Research"
     page_description = (
-        "Independent market notes across macro, digital assets, commodities, "
-        "and options strategy."
+        "Independent investment research, financial education, and quantitative market analysis."
     )
     og_type = "website"
 
@@ -41,8 +42,7 @@ class HomeView(SEOContextMixin, TemplateView):
     template_name = "home.html"
     page_title = "LLK Investment Research | Independent Market Notes"
     page_description = (
-        "Independent market notes across macro, digital assets, commodities, "
-        "and options strategy."
+        "Independent investment research, financial education, and quantitative market analysis."
     )
 
     def get_json_ld(self):
@@ -67,31 +67,112 @@ class HomeView(SEOContextMixin, TemplateView):
         }
 
 
-class MicroViewPageView(SEOContextMixin, TemplateView):
-    template_name = "microview_blog.html"
-    page_title = "MicroView | LLK Investment Research"
+class ResearchPageView(SEOContextMixin, TemplateView):
+    template_name = "research.html"
+    page_title = "Research | LLK Investment Research"
     page_description = (
-        "Short-form equity and sector notes focused on catalysts, earnings "
-        "quality, and competitive positioning."
+        "Explore LLK Investment Research by equities, commodities, macroeconomics, "
+        "fixed income, digital assets, and market commentary."
+    )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["categories"] = [
+            {
+                **category,
+                "url": reverse("research_category", args=[category["slug"]]),
+            }
+            for category in RESEARCH_CATEGORIES
+        ]
+        context["breadcrumbs"] = [
+            {"label": "Home", "url_name": "home"},
+            {"label": "Research"},
+        ]
+        return context
+
+
+class SectionLandingPageView(SEOContextMixin, TemplateView):
+    template_name = "section_landing.html"
+    page_eyebrow = ""
+    page_heading = ""
+    page_copy = ""
+    empty_state = ""
+    cards = ()
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["page_eyebrow"] = self.page_eyebrow
+        context["page_heading"] = self.page_heading
+        context["page_copy"] = self.page_copy
+        context["empty_state"] = self.empty_state
+        context["cards"] = self.cards
+        context["breadcrumbs"] = [
+            {"label": "Home", "url_name": "home"},
+            {"label": self.page_eyebrow},
+        ]
+        return context
+
+
+class LearnPageView(SectionLandingPageView):
+    page_title = "Financial Education | LLK Investment Research"
+    page_description = (
+        "Financial education and risk-aware material from LLK Investment Research."
+    )
+    page_eyebrow = "Financial education"
+    page_heading = "Build a clearer framework for markets."
+    page_copy = (
+        "Learning material is organized around market structure, research methods, "
+        "and the risks involved in investment decisions."
+    )
+    cards = (
+        {
+            "eyebrow": "Editorial series",
+            "title": "Options Study",
+            "copy": "An archive for options setups, scenario planning, and risk definitions.",
+            "url_name": "options_study",
+            "link_label": "Open Options Study",
+        },
     )
 
 
-class OptionsStudyPageView(SEOContextMixin, TemplateView):
-    template_name = "options_study.html"
-    page_title = "Options Study | LLK Investment Research"
+class QuantitativeResearchPageView(SectionLandingPageView):
+    page_title = "Quantitative Research | LLK Investment Research"
     page_description = (
-        "Options setups, scenario planning, and disciplined trade structure "
-        "focused on risk framing."
+        "Quantitative research publications and methods from LLK Investment Research."
     )
+    page_eyebrow = "Quantitative Research"
+    page_heading = "Quantitative work, presented with its context."
+    page_copy = (
+        "This section is reserved for quantitative research, methods, and published findings."
+    )
+    empty_state = "No quantitative research has been published yet."
 
 
-class MarketAnalyzerPageView(SEOContextMixin, TemplateView):
-    template_name = "market_analyzer.html"
-    page_title = "Market Analyzer | LLK Investment Research"
-    page_description = (
-        "A future home for valuation snapshots, cross-asset dashboards, and "
-        "screening logic."
+class DashboardsPageView(SectionLandingPageView):
+    page_title = "Market Dashboards | LLK Investment Research"
+    page_description = "Published market dashboards from LLK Investment Research."
+    page_eyebrow = "Dashboards"
+    page_heading = "Market views in one place."
+    page_copy = (
+        "This section is the index for market dashboards published by LLK Investment Research."
     )
+    empty_state = "No market dashboards have been published yet."
+
+
+class AboutPageView(SEOContextMixin, TemplateView):
+    template_name = "about.html"
+    page_title = "About | LLK Investment Research"
+    page_description = (
+        "About LLK Investment Research and its independent market research approach."
+    )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["breadcrumbs"] = [
+            {"label": "Home", "url_name": "home"},
+            {"label": "About"},
+        ]
+        return context
 
 
 class ContactView(SEOContextMixin, FormView):
@@ -108,6 +189,11 @@ class ContactView(SEOContextMixin, FormView):
         context = super().get_context_data(**kwargs)
         context["contact_email"] = settings.CONTACT_EMAIL
         context["linkedin_url"] = "https://www.linkedin.com/in/konradkadzielawa/"
+        context["breadcrumbs"] = [
+            {"label": "Home", "url_name": "home"},
+            {"label": "About", "url_name": "about"},
+            {"label": "Contact"},
+        ]
         return context
 
     def form_valid(self, form):

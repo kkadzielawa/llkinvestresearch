@@ -7,11 +7,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="{{ page_description|default:'Independent market notes across macro, digital assets, commodities, and options strategy.' }}"
+      content="{{ page_description|default:'Independent investment research, financial education, and quantitative market analysis.' }}"
     />
     <meta
       name="keywords"
-      content="llkinvestresearch, macro research, investing, markets, crypto, commodities, options"
+      content="llkinvestresearch, investment research, financial education, quantitative research, markets"
     />
     <meta name="author" content="Konrad Kadzielawa" />
     <meta name="robots" content="index, follow" />
@@ -23,7 +23,7 @@
     />
     <meta
       property="og:description"
-      content="{{ page_description|default:'Independent market notes across macro, digital assets, commodities, and options strategy.' }}"
+      content="{{ page_description|default:'Independent investment research, financial education, and quantitative market analysis.' }}"
     />
     <meta
       property="og:url"
@@ -50,7 +50,7 @@
               class="logo"
             />
             <span class="brand-copy">
-              <span class="brand-kicker">Independent market notes</span>
+              <span class="brand-kicker">Independent investment research</span>
               <span class="brand-title">LLK Investment Research</span>
             </span>
           </a>
@@ -71,42 +71,42 @@
             <ul id="primary-navigation" class="main-menu">
               <li>
                 <a
-                  href="{% url 'microview_blog' %}"
-                  {% if request.resolver_match.url_name == 'microview_blog' %}aria-current="page"{% endif %}
+                  href="{% url 'research' %}"
+                  {% if request.resolver_match.url_name == 'research' or request.resolver_match.url_name == 'research_category' or request.resolver_match.url_name == 'blog' or request.resolver_match.url_name == 'post_detail' or request.resolver_match.url_name == 'microview_blog' or request.resolver_match.url_name == 'microview_detail' %}aria-current="page"{% endif %}
                 >
-                  MicroView
+                  Research
                 </a>
               </li>
               <li>
                 <a
-                  href="{% url 'blog' %}"
-                  {% if request.resolver_match.url_name == 'blog' or request.resolver_match.url_name == 'post_detail' %}aria-current="page"{% endif %}
+                  href="{% url 'learn' %}"
+                  {% if request.resolver_match.url_name == 'learn' or request.resolver_match.url_name == 'options_study' or request.resolver_match.url_name == 'options_detail' %}aria-current="page"{% endif %}
                 >
-                  MacroView
+                  Learn
                 </a>
               </li>
               <li>
                 <a
-                  href="{% url 'options_study' %}"
-                  {% if request.resolver_match.url_name == 'options_study' or request.resolver_match.url_name == 'swing_trading' %}aria-current="page"{% endif %}
+                  href="{% url 'quantitative_research' %}"
+                  {% if request.resolver_match.url_name == 'quantitative_research' %}aria-current="page"{% endif %}
                 >
-                  Options
+                  Quantitative Research
                 </a>
               </li>
               <li>
                 <a
-                  href="{% url 'market_analyzer' %}"
-                  {% if request.resolver_match.url_name == 'market_analyzer' %}aria-current="page"{% endif %}
+                  href="{% url 'dashboards' %}"
+                  {% if request.resolver_match.url_name == 'dashboards' %}aria-current="page"{% endif %}
                 >
-                  Market Analyzer
+                  Dashboards
                 </a>
               </li>
               <li>
                 <a
-                  href="{% url 'contact' %}"
-                  {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}
+                  href="{% url 'about' %}"
+                  {% if request.resolver_match.url_name == 'about' or request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}
                 >
-                  Contact
+                  About
                 </a>
               </li>
             </ul>
@@ -133,10 +133,18 @@
           <div>
             <p class="footer-title">LLK Investment Research</p>
             <p class="footer-copy">
-              Independent commentary on macro, digital assets, commodities, and trading strategy.
+              Independent investment research, financial education, and quantitative market analysis.
             </p>
           </div>
           <div class="footer-meta">
+            <nav class="footer-nav" aria-label="Footer">
+              <a href="{% url 'research' %}">Research</a>
+              <a href="{% url 'learn' %}">Learn</a>
+              <a href="{% url 'quantitative_research' %}">Quantitative Research</a>
+              <a href="{% url 'dashboards' %}">Dashboards</a>
+              <a href="{% url 'about' %}">About</a>
+              <a href="{% url 'contact' %}">Contact</a>
+            </nav>
             <div class="social-icons">
               <a
                 href="https://www.youtube.com/channel/UChqPSa40XJxfD2NYq7H9Vsw"
